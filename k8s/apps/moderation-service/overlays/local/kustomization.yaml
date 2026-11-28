@@ -1,0 +1,13 @@
+namespace: fanclub
+
+resources:
+  - ../../base
+  - secret.yaml
+
+images:
+  - name: migrator-image
+    newName: fanclub/moderation-migrate
+    newTag: v1
+
+patches:
+  - path: migrator.yaml
