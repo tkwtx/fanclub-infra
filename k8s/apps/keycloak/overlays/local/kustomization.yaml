@@ -1,0 +1,18 @@
+namespace: fanclub
+
+resources:
+  - ../../base
+  - secret.yaml
+
+configMapGenerator:
+  - name: keycloak-realm
+    files:
+      - realm.json
+
+images:
+  - name: keycloak-image
+    newName: keycloak/keycloak
+    newTag: "26.5.6"
+
+patches:
+  - path: deployment.yaml
