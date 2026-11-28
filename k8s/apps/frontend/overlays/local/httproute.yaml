@@ -1,0 +1,59 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: fanclub-httproute
+spec:
+  parentRefs:
+    - name: fanclub-gateway
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: frontend-service
+          port: 80
+    # - matches:
+    #     - path:
+    #         type: PathPrefix
+    #         value: /auth
+    #   backendRefs:
+    #     - name: keycloak
+    #       port: 8080
+    # - matches:
+    #     - path:
+    #         type: PathPrefix
+    #         value: /api/auth
+    #   backendRefs:
+    #     - name: auth-service
+    #       port: 8080
+    # - matches:
+    #     - path:
+    #         type: PathPrefix
+    #         value: /api/creators
+    #     - path:
+    #         type: PathPrefix
+    #         value: /api/plans
+    #     - path:
+    #         type: PathPrefix
+    #         value: /api/posts
+    #     - path:
+    #         type: PathPrefix
+    #         value: /api/media
+    #   backendRefs:
+    #     - name: creator-service
+    #       port: 8080
+    # - matches:
+    #     - path:
+    #         type: PathPrefix
+    #         value: /api/memberships
+    #   backendRefs:
+    #     - name: membership-service
+    #       port: 8080
+    # - matches:
+    #     - path:
+    #         type: PathPrefix
+    #         value: /api/moderation/
+    #   backendRefs:
+    #     - name: moderation-service
+    #       port: 8080

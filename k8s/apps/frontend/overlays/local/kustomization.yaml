@@ -2,6 +2,7 @@ namespace: fanclub
 
 resources:
   - deployment.yaml
+  - httproute.yaml
   - service.yaml
 
 images:
