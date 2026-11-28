@@ -1,0 +1,10 @@
+namespace: fanclub
+
+resources:
+  - deployment.yaml
+  - service.yaml
+
+images:
+  - name: frontend-image
+    newName: fanclub/frontend
+    newTag: v1
