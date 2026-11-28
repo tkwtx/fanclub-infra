@@ -1,0 +1,16 @@
+namespace: fanclub
+
+resources:
+  - secret.yaml
+  - service.yaml
+  - statefulset.yaml
+
+configMapGenerator:
+  - name: postgres-init
+    files:
+      - init-database.sh
+
+images:
+  - name: psql-image
+    newName: postgres
+    newTag: "17-alpine"
