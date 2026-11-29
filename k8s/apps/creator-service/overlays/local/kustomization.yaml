@@ -12,7 +12,11 @@ images:
   - name: creator-service-image
     newName: fanclub/creator-service
     newTag: v1
+  - name: media-rescanner-image
+    newName: fanclub/media-rescanner
+    newTag: v1
 
 patches:
+  - path: cronjob.yaml
   - path: migrator.yaml
   - path: deployment.yaml
