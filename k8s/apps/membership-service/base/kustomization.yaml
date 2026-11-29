@@ -1,0 +1,5 @@
+resources:
+  - deployment.yaml
+  - httproute.yaml
+  - migrator.yaml
+  - service.yaml

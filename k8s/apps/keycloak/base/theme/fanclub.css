@@ -1,0 +1,142 @@
+/*
+ * keycloak.v2 の上書き。色は frontend の Mantine テーマ (primaryColor: grape) に合わせる。
+ * PatternFly のグローバル変数を差し替えて、ボタン・リンク・フォーカス色をまとめて変える
+ */
+:root {
+  --fc-grape-0: #f8f0fc;
+  --fc-grape-1: #f3d9fa;
+  --fc-grape-6: #be4bdb;
+  --fc-grape-7: #ae3ec9;
+  --fc-grape-8: #9c36b5;
+  --fc-gray-0: #f8f9fa;
+  --fc-gray-3: #dee2e6;
+  --fc-gray-4: #ced4da;
+  --fc-gray-7: #495057;
+  --fc-dark-7: #1a1b1e;
+  --fc-red-6: #fa5252;
+  --fc-font: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+
+  --pf-v5-global--primary-color--100: var(--fc-grape-7);
+  --pf-v5-global--primary-color--200: var(--fc-grape-8);
+  --pf-v5-global--active-color--100: var(--fc-grape-7);
+  --pf-v5-global--link--Color: var(--fc-grape-7);
+  --pf-v5-global--link--Color--hover: var(--fc-grape-8);
+  --pf-v5-global--FontFamily--text: var(--fc-font);
+  --pf-v5-global--FontFamily--heading: var(--fc-font);
+  --pf-v5-global--BorderRadius--sm: 8px;
+
+  --keycloak-card-top-color: transparent;
+}
+
+/*
+ * 背景: Keycloak の多角形画像をやめて、淡いグラデーションにする。
+ * body は高さ 100% なので、縦長のページ (登録画面など) でも途切れないよう html 側に敷く
+ */
+.login-pf {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at 15% 10%, var(--fc-grape-1) 0, transparent 45%),
+    radial-gradient(circle at 85% 90%, #e5dbff 0, transparent 40%),
+    var(--fc-gray-0);
+  background-attachment: fixed;
+}
+
+.login-pf body {
+  background: transparent;
+}
+
+/* ロゴ (realm の displayName = "FanClub")。大文字化・字間をやめてアプリのヘッダーに寄せる */
+#kc-header-wrapper {
+  color: var(--fc-grape-7) !important;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+/* カード: 上の青線をやめて、角丸 + 薄い影にする */
+.pf-v5-c-login__main {
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 12px 32px rgba(156, 54, 181, 0.08);
+  overflow: hidden;
+}
+
+.pf-v5-c-login__main-header {
+  border-top: none;
+}
+
+#kc-page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--fc-dark-7);
+}
+
+/*
+ * 入力欄: PatternFly は ::before (上左右) と ::after (下線) の擬似要素で枠を描くが、角丸に追従しないので消して、
+ * Mantine と同じ「全周の枠線 + 角丸 + フォーカスリング」を実際の border で描く
+ */
+.pf-v5-c-form-control::before,
+.pf-v5-c-form-control::after,
+.pf-v5-c-button.pf-m-control::after {
+  display: none;
+}
+
+.pf-v5-c-form-control {
+  border: 1px solid var(--fc-gray-4);
+  border-radius: 8px;
+  background-color: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.pf-v5-c-form-control :is(input, select, textarea):focus {
+  outline: none;
+}
+
+.pf-v5-c-form-control:focus-within {
+  border-color: var(--fc-grape-6);
+  box-shadow: 0 0 0 3px var(--fc-grape-1);
+}
+
+.pf-v5-c-form-control.pf-m-error {
+  border-color: var(--fc-red-6);
+}
+
+/* パスワード表示切替ボタンを入力欄とつなげる */
+.pf-v5-c-input-group > .pf-v5-c-input-group__item:not(:last-child) .pf-v5-c-form-control {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control {
+  border: 1px solid var(--fc-gray-4);
+  border-inline-start: none;
+  border-radius: 0 8px 8px 0;
+  color: var(--fc-gray-7);
+}
+
+/* 言語の切り替えは控えめに: 普段は枠なし、触れたときだけ枠を出す */
+.pf-v5-c-login__main-header-utilities .pf-v5-c-form-control:not(:hover):not(:focus-within) {
+  border-color: transparent;
+}
+
+/* ボタン */
+.pf-v5-c-button.pf-m-primary {
+  border-radius: 8px;
+  font-weight: 600;
+  padding-block: 10px;
+}
+
+.pf-v5-c-button.pf-m-secondary {
+  border-radius: 8px;
+  --pf-v5-c-button--m-secondary--Color: var(--fc-grape-7);
+  --pf-v5-c-button--m-secondary--after--BorderColor: var(--fc-grape-7);
+}
+
+.pf-v5-c-check__input {
+  accent-color: var(--fc-grape-7);
+}
+
+/* 「新規ユーザーですか？ 登録」などカード下部の案内 */
+.pf-v5-c-login__main-footer-band {
+  color: var(--fc-gray-7);
+}

@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: media-rescanner-cronjob
+spec:
+  schedule: "*/15 * * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      activeDeadlineSeconds: 3600
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: media-rescanner
+              image: media-rescanner-image
+              envFrom:
+                - configMapRef:
+                    name: internal-config
+                - configMapRef:
+                    name: creator-config
+                - secretRef:
+                    name: creator-secret

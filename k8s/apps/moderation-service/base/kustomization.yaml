@@ -1,0 +1,6 @@
+resources:
+  - cronjob.yaml
+  - migrator.yaml
+  - httproute.yaml
+  - deployment.yaml
+  - service.yaml

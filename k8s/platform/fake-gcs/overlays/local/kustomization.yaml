@@ -1,0 +1,11 @@
+namespace: fanclub
+
+resources:
+  - deployment.yaml
+  - service.yaml
+  - pvc.yaml
+
+images:
+  - name: fake-gcs-image
+    newName: fsouza/fake-gcs-server
+    digest: sha256:797ce226d62f947c009dc40246b30cfb456b8473d8241407f9d6f2c04e4d69ef

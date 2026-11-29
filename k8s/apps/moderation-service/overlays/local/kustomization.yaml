@@ -1,0 +1,22 @@
+namespace: fanclub
+
+resources:
+  - ../../base
+  - secret.yaml
+  - configmap.yaml
+
+images:
+  - name: migrator-image
+    newName: fanclub/moderation-migrate
+    newTag: v1
+  - name: moderation-service-image
+    newName: fanclub/moderation-service
+    newTag: v1
+  - name: moderation-reconciler-image
+    newName: fanclub/moderation-reconciler
+    newTag: v1
+
+patches:
+  - path: cronjob.yaml
+  - path: migrator.yaml
+  - path: deployment.yaml

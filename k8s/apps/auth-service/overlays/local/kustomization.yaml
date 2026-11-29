@@ -1,0 +1,14 @@
+namespace: fanclub
+
+resources:
+  - ../../base
+  - secret.yaml
+  - configmap.yaml
+
+images:
+  - name: auth-service-image
+    newName: fanclub/auth-service
+    newTag: v1
+
+patches:
+  - path: deployment.yaml

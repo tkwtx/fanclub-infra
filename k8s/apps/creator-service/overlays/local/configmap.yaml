@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: creator-config
+data:
+  MEMBERSHIP_SERVICE_ADDR: dns:///membership-service:9090
+  GCS_BUCKET: fanclub-media
+  STORAGE_EMULATOR_HOST: gcs:4443
+  MALWARE_SCANNER: none
+  CLAMD_ADDR: clamav:3310
+  TRUST_PROXY: "true"

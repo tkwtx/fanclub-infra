@@ -1,0 +1,17 @@
+namespace: observability
+
+resources:
+  - ../../base
+
+configMapGenerator:
+  - name: otel-collector-config
+    files:
+      - otel-config.yaml
+
+images:
+  - name: otel-collector-image
+    newName: otel/opentelemetry-collector-contrib
+    digest: "sha256:7f22d2a6748110ffb6a59bc0df448bccbf501cdb667d610ede4c61d3863d5849"
+
+patches:
+  - path: deployment.yaml

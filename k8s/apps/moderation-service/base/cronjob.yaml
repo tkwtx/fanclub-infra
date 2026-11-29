@@ -1,0 +1,25 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: moderation-reconciler-cronjob
+spec:
+  schedule: "*/5 * * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      activeDeadlineSeconds: 600
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: moderation-reconciler
+              image: moderation-reconciler-image
+              envFrom:
+                - configMapRef:
+                    name: internal-config
+                - secretRef:
+                    name: internal-secret
+                - configMapRef:
+                    name: moderation-config
+                - secretRef:
+                    name: moderation-secret

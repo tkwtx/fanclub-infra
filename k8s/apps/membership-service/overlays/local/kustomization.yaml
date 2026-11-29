@@ -1,0 +1,18 @@
+namespace: fanclub
+
+resources:
+  - ../../base
+  - secret.yaml
+  - configmap.yaml
+
+images:
+  - name: migrator-image
+    newName: fanclub/membership-migrate
+    newTag: v1
+  - name: membership-service-image
+    newName: fanclub/membership-service
+    newTag: v1
+
+patches:
+  - path: migrator.yaml
+  - path: deployment.yaml

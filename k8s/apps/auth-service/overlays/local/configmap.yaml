@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: auth-config
+data:
+  COOKIE_SECURE: "false"
+  TRUST_PROXY: "true"
