@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: gcs
+  labels:
+    app: fake-gcs
+spec:
+  type: ClusterIP
+  selector:
+    app: fake-gcs
+  ports:
+    - port: 4443
+      targetPort: http
+      name: http

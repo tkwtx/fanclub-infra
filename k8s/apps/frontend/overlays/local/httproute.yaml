@@ -16,22 +16,6 @@ spec:
     # - matches:
     #     - path:
     #         type: PathPrefix
-    #         value: /api/creators
-    #     - path:
-    #         type: PathPrefix
-    #         value: /api/plans
-    #     - path:
-    #         type: PathPrefix
-    #         value: /api/posts
-    #     - path:
-    #         type: PathPrefix
-    #         value: /api/media
-    #   backendRefs:
-    #     - name: creator-service
-    #       port: 8080
-    # - matches:
-    #     - path:
-    #         type: PathPrefix
     #         value: /api/memberships
     #   backendRefs:
     #     - name: membership-service

@@ -20,7 +20,7 @@ APPS      := internal-secret gateway keycloak auth-service frontend
 up: apply-platform apply-apps migrate
 
 # ---- platform ----------------------------------------------------------
-apply-platform: apply-namespaces apply-gateway-api apply-istio apply-postgres
+apply-platform: apply-namespaces apply-gateway-api apply-istio apply-postgres apply-fake-gcs
 
 apply-namespaces:
 	$(KUBECTL) apply -k platform/namespaces/overlays/local
@@ -38,6 +38,9 @@ apply-istio:
 apply-postgres:
 	$(KUBECTL) apply -k platform/postgres/overlays/local
 	$(KUBECTL) rollout status statefulset/postgres -n $(NS) --timeout=180s
+
+apply-fake-gcs:
+	$(KUBECTL) apply -k platform/fake-gcs/overlays/local
 
 # ---- apps --------------------------------------------------------------
 apply-apps:
