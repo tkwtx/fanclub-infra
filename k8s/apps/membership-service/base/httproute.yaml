@@ -1,0 +1,15 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: membership-httproute
+spec:
+  parentRefs:
+    - name: fanclub-gateway
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/memberships
+      backendRefs:
+        - name: membership-service
+          port: 8080
