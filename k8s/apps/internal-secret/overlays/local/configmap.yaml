@@ -6,3 +6,4 @@ data:
   KEYCLOAK_ISSUER: http://localhost:8000/auth/realms/fanclub
   KEYCLOAK_INTERNAL_URL: http://keycloak:8080/auth
   KEYCLOAK_AUDIENCE: fanclub-web
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector.observability.svc.cluster.local:4317
