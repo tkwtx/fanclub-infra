@@ -2695,6 +2695,7 @@
     "policies": []
   },
   "displayName": "FanClub",
+  "loginTheme": "fanclub",
   "passwordPolicy": "length(12)",
   "supportedLocales": ["ja", "en"],
   "defaultLocale": "ja",

@@ -18,6 +18,9 @@ spec:
             - name: realm-config
               mountPath: /opt/keycloak/data/import
               readOnly: true
+            - name: theme
+              mountPath: /opt/keycloak/themes/fanclub
+              readOnly: true
           ports:
             - containerPort: 8080
               name: http
@@ -79,3 +82,11 @@ spec:
         - name: realm-config
           configMap:
             name: keycloak-realm
+        - name: theme
+          configMap:
+            name: keycloak-theme
+            items:
+              - key: theme.properties
+                path: login/theme.properties
+              - key: fanclub.css
+                path: login/resources/css/fanclub.css
