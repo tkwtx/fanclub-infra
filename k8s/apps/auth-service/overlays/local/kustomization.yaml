@@ -3,6 +3,7 @@ namespace: fanclub
 resources:
   - ../../base
   - secret.yaml
+  - configmap.yaml
 
 images:
   - name: auth-service-image

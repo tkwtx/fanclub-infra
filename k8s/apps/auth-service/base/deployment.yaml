@@ -21,26 +21,15 @@ spec:
             - containerPort: 9090
               name: grpc
               protocol: TCP
-          env:
-            - name: COOKIE_SECURE
-              value: "false"
-            - name: TRUST_PROXY
-              value: "true"
-            - name: KEYCLOAK_CLIENT_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: auth-secret
-                  key: KEYCLOAK_CLIENT_SECRET
-            - name: KEYCLOAK_ADMIN_CLIENT_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: auth-secret
-                  key: KEYCLOAK_ADMIN_CLIENT_SECRET
           envFrom:
             - configMapRef:
                 name: internal-config
             - secretRef:
                 name: internal-secret
+            - configMapRef:
+                name: auth-config
+            - secretRef:
+                name: auth-secret
           livenessProbe:
             httpGet:
               path: /healthz
