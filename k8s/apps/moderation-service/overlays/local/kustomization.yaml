@@ -12,7 +12,11 @@ images:
   - name: moderation-service-image
     newName: fanclub/moderation-service
     newTag: v1
+  - name: moderation-reconciler-image
+    newName: fanclub/moderation-reconciler
+    newTag: v1
 
 patches:
+  - path: cronjob.yaml
   - path: migrator.yaml
   - path: deployment.yaml
