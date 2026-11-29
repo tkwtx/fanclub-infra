@@ -16,20 +16,6 @@ spec:
     # - matches:
     #     - path:
     #         type: PathPrefix
-    #         value: /auth
-    #   backendRefs:
-    #     - name: keycloak
-    #       port: 8080
-    # - matches:
-    #     - path:
-    #         type: PathPrefix
-    #         value: /api/auth
-    #   backendRefs:
-    #     - name: auth-service
-    #       port: 8080
-    # - matches:
-    #     - path:
-    #         type: PathPrefix
     #         value: /api/creators
     #     - path:
     #         type: PathPrefix
