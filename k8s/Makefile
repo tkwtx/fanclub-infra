@@ -1,11 +1,13 @@
 # minikube (local) への適用手順。ターゲットの順番がそのまま依存関係になっている。
 #
-#   make up            platform → apps → migrate をまとめて実行
-#   make port-forward  http://localhost:8000 で gateway に繋ぐ
+#   make up                   platform → apps → migrate をまとめて実行
+#   make port-forward         http://localhost:8000 で gateway に繋ぐ
+#   make port-forward-jaeger  http://localhost:16686 で jaeger の UI に繋ぐ
 #
 # dev ではこの順番を ArgoCD の sync-wave が担う。
 
 NS        := fanclub
+OBS_NS    := observability
 KUBECTL   := kubectl
 KUSTOMIZE := kustomize
 
@@ -15,12 +17,14 @@ MIGRATORS := creator membership moderation
 APPS      := internal-secret gateway keycloak auth-service frontend
 
 .PHONY: up apply-platform apply-namespaces apply-gateway-api apply-istio apply-postgres \
-        apply-apps migrate port-forward status build
+        apply-fake-gcs apply-jaeger apply-otel-collector apply-apps migrate \
+        port-forward port-forward-jaeger status build
 
 up: apply-platform apply-apps migrate
 
 # ---- platform ----------------------------------------------------------
-apply-platform: apply-namespaces apply-gateway-api apply-istio apply-postgres apply-fake-gcs
+apply-platform: apply-namespaces apply-gateway-api apply-istio apply-postgres apply-fake-gcs \
+                apply-jaeger apply-otel-collector
 
 apply-namespaces:
 	$(KUBECTL) apply -k platform/namespaces/overlays/local
@@ -42,6 +46,14 @@ apply-postgres:
 apply-fake-gcs:
 	$(KUBECTL) apply -k platform/fake-gcs/overlays/local
 
+# jaeger は local 専用 (dev は New Relic)。collector との間に順序依存はない。
+# collector は送信先に繋がらなければリトライするので、どちらが先でもよい
+apply-jaeger:
+	$(KUBECTL) apply -k platform/jaeger/overlays/local
+
+apply-otel-collector:
+	$(KUBECTL) apply -k platform/otel-collector/overlays/local
+
 # ---- apps --------------------------------------------------------------
 apply-apps:
 	set -e; for a in $(APPS); do \
@@ -62,8 +74,14 @@ migrate:
 port-forward:
 	$(KUBECTL) port-forward -n $(NS) svc/fanclub-gateway-istio 8000:80
 
+# jaeger の UI。Gateway には載せていないので (HTTPRoute を書くと namespace 跨ぎで
+# ReferenceGrant が必要になる)、見るときだけこのポートを開く
+port-forward-jaeger:
+	$(KUBECTL) port-forward -n $(OBS_NS) svc/jaeger 16686:16686
+
 status:
 	$(KUBECTL) get pod,svc -n $(NS)
+	$(KUBECTL) get pod,svc -n $(OBS_NS)
 	$(KUBECTL) get gtw,httproute -n $(NS)
 
 # make build DIR=apps/keycloak/overlays/local で展開結果を確認する
