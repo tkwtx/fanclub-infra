@@ -1,9 +1,9 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: auth
+  name: auth-service
   labels:
-    app: auth-service
+    app: auth
 spec:
   type: ClusterIP
   selector:

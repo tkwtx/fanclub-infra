@@ -16,6 +16,8 @@ spec:
               image: media-rescanner-image
               envFrom:
                 - configMapRef:
+                    name: internal-config
+                - configMapRef:
                     name: creator-config
                 - secretRef:
                     name: creator-secret
