@@ -16,3 +16,11 @@ module "sql_scheduler" {
     "keycloak-${local.env}",
   ]
 }
+
+module "nat" {
+  source  = "../modules/gcp/cloud-nat"
+  env     = local.env
+  project = local.project
+  # network_name = module.vpc.network_name
+  network_name = "fanclub-dev"
+}
