@@ -24,3 +24,18 @@ module "nat" {
   # network_name = module.vpc.network_name
   network_name = "fanclub-dev"
 }
+
+module "service_account" {
+  source  = "../modules/gcp/service-account"
+  env     = local.env
+  project = local.project
+}
+
+module "gke_scheduler" {
+  source  = "../modules/gcp/gke-scheduler"
+  env     = local.env
+  project = local.project
+
+  cluster   = "fanclub-${local.env}"
+  node_pool = "fanclub-node"
+}
