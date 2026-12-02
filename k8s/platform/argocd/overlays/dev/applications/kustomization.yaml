@@ -1,0 +1,10 @@
+resources:
+  - creator-service.yaml
+  - external-secrets.yaml
+  - gateway-api.yaml
+  - gateway.yaml
+  - internal-secret.yaml
+  - istio.yaml
+  - membership-service.yaml
+  - moderation-service.yaml
+  - namespaces.yaml

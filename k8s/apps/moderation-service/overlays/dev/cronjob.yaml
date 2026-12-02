@@ -1,0 +1,24 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: moderation-reconciler-cronjob
+spec:
+  failedJobsHistoryLimit: 1
+  successfulJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: moderation-reconciler
+              env:
+                - name: RECONCILE_AFTER_MINUTES
+                  value: "5"
+                - name: RECONCILE_LIMIT
+                  value: "100"
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 64Mi
+                limits:
+                  memory: 256Mi

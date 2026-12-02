@@ -3,7 +3,7 @@ namespace: argocd
 resources:
   - ../../base
   - httproute.yaml
-  - applications/istio.yaml
+  - applications/
 
 helmCharts:
   - name: argo-cd
