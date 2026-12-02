@@ -36,6 +36,9 @@ module "secret_manager" {
 
     "smtp-username",
     "smtp-password",
+
+    "argocd-github-oidc-client-id",
+    "argocd-github-oidc-client-secret",
   ]
 }
 
@@ -58,6 +61,7 @@ module "nat" {
 
 module "workload_identity" {
   source         = "../modules/gcp/workload-identity"
+  env            = local.env
   project        = local.project
   project_number = local.project_number
   secret_ids     = module.secret_manager.secret_ids
