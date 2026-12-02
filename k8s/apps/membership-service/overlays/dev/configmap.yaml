@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: membership-config
+data:
+  CREATOR_SERVICE_ADDR: dns:///creator-service:9090
+  TRUST_PROXY: "true"

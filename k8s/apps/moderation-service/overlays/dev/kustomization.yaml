@@ -1,0 +1,23 @@
+namespace: fanclub
+
+resources:
+  - ../../base
+  - external-secrets.yaml
+  - configmap.yaml
+
+images:
+  - name: migrator-image
+    newName: asia-northeast1-docker.pkg.dev/fanclub-tkwtx-dev/fanclub-dev/moderation-migrate
+    digest: sha256:499546772ed2a4f0d6f946a4ea51473d27c773d5272201ee476a8d943c77d3b7
+  - name: moderation-service-image
+    newName: asia-northeast1-docker.pkg.dev/fanclub-tkwtx-dev/fanclub-dev/moderation-service
+    digest: sha256:3014aeba694d46a4018b133f1ddc187e56964e33dd654277593dd537a5dc746c
+  - name: moderation-reconciler-image
+    newName: asia-northeast1-docker.pkg.dev/fanclub-tkwtx-dev/fanclub-dev/moderation-reconciler
+    digest: sha256:b560643b66668eed7406370a80fb57fe9f03af6f5c626690cf9f50d6d8b4b8fb
+
+patches:
+  - path: httproute.yaml
+  - path: cronjob.yaml
+  - path: migrator.yaml
+  - path: deployment.yaml

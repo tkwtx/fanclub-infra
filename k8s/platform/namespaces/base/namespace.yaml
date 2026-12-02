@@ -2,8 +2,8 @@ apiVersion: v1
 kind: Namespace
 metadata:
   name: fanclub
-  # labels:
-  #   istio-injection: enabled
+  labels:
+    istio-injection: enabled
 ---
 apiVersion: v1
 kind: Namespace

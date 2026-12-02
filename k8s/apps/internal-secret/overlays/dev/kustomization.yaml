@@ -1,0 +1,5 @@
+namespace: fanclub
+
+resources:
+  - configmap.yaml
+  - external-secrets.yaml

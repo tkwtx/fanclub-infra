@@ -1,0 +1,23 @@
+namespace: fanclub
+
+resources:
+  - ../../base
+  - external-secrets.yaml
+  - configmap.yaml
+
+images:
+  - name: migrator-image
+    newName: asia-northeast1-docker.pkg.dev/fanclub-tkwtx-dev/fanclub-dev/creator-migrate
+    digest: sha256:828cea614f695f53e8afdee338f76384a8d44b28b3b8a859d0a47767fa7aeb8d
+  - name: creator-service-image
+    newName: asia-northeast1-docker.pkg.dev/fanclub-tkwtx-dev/fanclub-dev/creator-service
+    digest: sha256:fccf4f96affe0b95fda9335a6a36d01d8e84f2f203180bd9ec8f56cdd76dfff5
+  - name: media-rescanner-image
+    newName: asia-northeast1-docker.pkg.dev/fanclub-tkwtx-dev/fanclub-dev/media-rescanner
+    digest: sha256:5728f7502f950772aea33692c032c724d789b8b6492b33719b173d281c510477
+
+patches:
+  - path: httproute.yaml
+  - path: cronjob.yaml
+  - path: migrator.yaml
+  - path: deployment.yaml

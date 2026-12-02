@@ -1,0 +1,17 @@
+namespace: argocd
+
+resources:
+  - ../../base
+  - httproute.yaml
+  - applications/
+
+helmCharts:
+  - name: argo-cd
+    version: 10.20.2
+    repo: https://argoproj.github.io/argo-helm
+    releaseName: argocd
+    namespace: argocd
+    valuesFile: values.yaml
+
+patches:
+  - path: github-oidc-secret.yaml

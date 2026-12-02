@@ -1,0 +1,20 @@
+configs:
+  cm:
+    admin.enabled: "false"
+    kustomize.buildOptions: "--enable-helm"
+    url: https://argocd-dev.fanclub.tkwtx.com
+    dex.config: |
+      connectors:
+        - type: github
+          id: github
+          name: GitHub
+          config:
+            clientID: $argocd-oidc-secret:client_id
+            clientSecret: $argocd-oidc-secret:client_secret
+  rbac:
+    policy.default: role:readonly
+    scopes: "[email]"
+    policy.csv: |
+      g, gaogao.issey1201@gmail.com, role:admin
+  params:
+    server.insecure: true

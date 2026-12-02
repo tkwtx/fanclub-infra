@@ -1,0 +1,3 @@
+resources:
+  - cluster-secret-store.yaml
+  - service-account.yaml

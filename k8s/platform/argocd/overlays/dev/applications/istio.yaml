@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "-10"
+  name: istio
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/tkwtx/fanclub-infra.git
+    targetRevision: main
+    path: k8s/platform/istio/overlays/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: istio-system
+  syncPolicy:
+    syncOptions:
+      - ServerSideApply=true

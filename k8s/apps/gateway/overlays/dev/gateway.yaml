@@ -1,0 +1,23 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: fanclub-gateway
+  annotations:
+    networking.istio.io/service-type: ClusterIP
+spec:
+  infrastructure:
+    annotations:
+      cloud.google.com/neg: '{"exposed_ports": {"80": {}}}'
+  gatewayClassName: istio
+  listeners:
+    - allowedRoutes:
+        namespaces:
+          from: Selector # argocdは別namespaceなのでSelectorにしておく
+          selector:
+            matchExpressions:
+              - key: kubernetes.io/metadata.name
+                operator: In
+                values: [fanclub, argocd]
+      name: http
+      port: 80
+      protocol: HTTP
