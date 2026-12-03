@@ -1,6 +1,7 @@
 resources:
   - argocd-application.yaml
   - auth-service.yaml
+  - clamav.yaml
   - creator-service.yaml
   - external-secrets.yaml
   - gateway-api.yaml

@@ -5,6 +5,6 @@ metadata:
 data:
   MEMBERSHIP_SERVICE_ADDR: dns:///membership-service:9090
   GCS_BUCKET: fanclub-media-dev
-  MALWARE_SCANNER: none
+  MALWARE_SCANNER: clamav
   CLAMD_ADDR: clamav:3310
   TRUST_PROXY: "true"
