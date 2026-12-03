@@ -3,8 +3,6 @@ kind: Application
 metadata:
   name: creator-service
   annotations:
-    # 適用順。app-of-apps (親 Application) を作ったときに効く。
-    # 直接 apply している間は ArgoCD のリトライで順序が解決される。
     argocd.argoproj.io/sync-wave: "10"
 spec:
   project: default
