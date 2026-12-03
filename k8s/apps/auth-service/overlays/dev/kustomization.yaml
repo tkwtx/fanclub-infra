@@ -8,7 +8,7 @@ resources:
 images:
   - name: auth-service-image
     newName: asia-northeast1-docker.pkg.dev/fanclub-tkwtx-dev/fanclub-dev/auth-service
-    digest: sha256:d21462d7eb0fc45837e05514cdf6afebe7cc7f5bec06c4deca0cffb417f9e94d
+    digest: sha256:6721237f9a279d1b0deca4ec0123f3b3337eef9b416fea77cbeb003a3827a43e
 
 patches:
   - path: deployment.yaml
