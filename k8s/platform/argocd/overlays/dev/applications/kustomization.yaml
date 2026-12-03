@@ -11,3 +11,4 @@ resources:
   - membership-service.yaml
   - moderation-service.yaml
   - namespaces.yaml
+  - otel-collector.yaml
