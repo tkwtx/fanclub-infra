@@ -11,6 +11,13 @@ module "service_account" {
   project = local.project
 }
 
+module "cloud_storage" {
+  source         = "../modules/gcp/cloud-storage"
+  env            = local.env
+  project        = local.project
+  project_number = local.project_number
+}
+
 module "secret_manager" {
   source  = "../modules/gcp/secret-manager"
   env     = local.env

@@ -4,6 +4,7 @@ resources:
   - ../../base
   - external-secrets.yaml
   - configmap.yaml
+  - service-account.yaml
 
 images:
   - name: migrator-image

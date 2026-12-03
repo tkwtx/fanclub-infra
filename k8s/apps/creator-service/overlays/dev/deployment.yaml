@@ -3,6 +3,7 @@ kind: Deployment
 metadata:
   name: creator-deployment
 spec:
+  serviceAccountName: creator-sa
   template:
     spec:
       containers:
