@@ -8,3 +8,12 @@ module "fanclub_gke" {
     "roles/artifactregistry.reader",
   ]
 }
+
+module "bastion" {
+  source     = "../service-account-unit"
+  account_id = "fanclub-bastion-${var.env}"
+  project    = var.project
+  roles = [
+    "roles/cloudsql.client",
+  ]
+}
