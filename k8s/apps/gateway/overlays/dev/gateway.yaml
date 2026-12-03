@@ -8,6 +8,7 @@ spec:
   infrastructure:
     annotations:
       cloud.google.com/neg: '{"exposed_ports": {"80": {}}}'
+      proxy.istio.io/config: '{"gatewayTopology":{"numTrustedProxies":2}}'
   gatewayClassName: istio
   listeners:
     - allowedRoutes:
