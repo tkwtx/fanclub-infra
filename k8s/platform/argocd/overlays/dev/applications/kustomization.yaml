@@ -1,4 +1,5 @@
 resources:
+  - argocd-application.yaml
   - auth-service.yaml
   - creator-service.yaml
   - external-secrets.yaml
