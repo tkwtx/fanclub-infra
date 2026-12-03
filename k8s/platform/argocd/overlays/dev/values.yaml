@@ -1,3 +1,6 @@
+global:
+  networkPolicy:
+    create: false
 configs:
   cm:
     admin.enabled: "false"
