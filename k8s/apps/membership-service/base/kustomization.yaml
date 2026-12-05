@@ -3,3 +3,4 @@ resources:
   - httproute.yaml
   - migrator.yaml
   - service.yaml
+  - service-account.yaml

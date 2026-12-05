@@ -13,6 +13,7 @@ spec:
       annotations:
         proxy.istio.io/config: '{"terminationDrainDuration":"30s"}'
     spec:
+      serviceAccountName: moderation-sa
       containers:
         - name: moderation-service
           image: moderation-service-image

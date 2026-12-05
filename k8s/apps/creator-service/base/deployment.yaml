@@ -13,6 +13,7 @@ spec:
       annotations:
         proxy.istio.io/config: '{"terminationDrainDuration":"30s"}'
     spec:
+      serviceAccountName: creator-sa
       containers:
         - name: creator-service
           image: creator-service-image

@@ -13,6 +13,7 @@ spec:
       annotations:
         proxy.istio.io/config: '{"terminationDrainDuration":"30s"}'
     spec:
+      serviceAccountName: auth-sa
       containers:
         - name: auth-service
           image: auth-service-image

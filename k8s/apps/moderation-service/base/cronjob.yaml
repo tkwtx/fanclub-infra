@@ -10,6 +10,7 @@ spec:
       activeDeadlineSeconds: 600
       template:
         spec:
+          serviceAccountName: moderation-reconciler-sa
           restartPolicy: OnFailure
           containers:
             - name: moderation-reconciler

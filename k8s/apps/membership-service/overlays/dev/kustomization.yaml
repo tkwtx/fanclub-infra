@@ -2,6 +2,7 @@ namespace: fanclub
 
 resources:
   - ../../base
+  - authorization-policy.yaml
   - external-secrets.yaml
   - configmap.yaml
 

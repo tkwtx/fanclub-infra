@@ -4,3 +4,4 @@ resources:
   - httproute.yaml
   - deployment.yaml
   - service.yaml
+  - service-account.yaml
