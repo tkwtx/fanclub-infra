@@ -5,7 +5,7 @@ metadata:
   namespace: fanclub
 spec:
   mtls:
-    mode: PERMISSIVE # TODO: 動作確認後STRICTにする
+    mode: STRICT
 ---
 apiVersion: security.istio.io/v1
 kind: PeerAuthentication
