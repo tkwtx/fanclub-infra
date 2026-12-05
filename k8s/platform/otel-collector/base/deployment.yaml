@@ -15,6 +15,14 @@ spec:
         - name: otel-collector
           args: ["--config=/etc/otelcol/otel-config.yaml"]
           image: otel-collector-image
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+            seccompProfile:
+              type: RuntimeDefault
           volumeMounts:
             - name: otel-config
               mountPath: /etc/otelcol

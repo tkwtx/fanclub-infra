@@ -14,6 +14,10 @@ spec:
       containers:
         - name: clamav
           image: clamav-image
+          securityContext:
+            allowPrivilegeEscalation: false
+            seccompProfile:
+              type: RuntimeDefault
           ports:
             - containerPort: 3310
               name: clamd
