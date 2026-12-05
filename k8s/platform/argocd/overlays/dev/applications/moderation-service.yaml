@@ -16,5 +16,8 @@ spec:
     server: https://kubernetes.default.svc
     namespace: fanclub
   syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
     syncOptions:
       - ServerSideApply=true

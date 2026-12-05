@@ -11,12 +11,12 @@ spec:
   maxReplicas: 3
   metrics:
     - type: ContainerResource
-      resource:
+      containerResource:
         name: cpu
+        container: auth-service
         target:
           type: Utilization
           averageUtilization: 70
-      container: auth-service
   behavior:
     scaleUp:
       stabilizationWindowSeconds: 0
