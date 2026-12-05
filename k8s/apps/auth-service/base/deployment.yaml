@@ -10,6 +10,8 @@ spec:
     metadata:
       labels:
         app: auth
+      annotations:
+        proxy.istio.io/config: '{"terminationDrainDuration":"30s"}'
     spec:
       containers:
         - name: auth-service

@@ -10,6 +10,8 @@ spec:
     metadata:
       labels:
         app: creator
+      annotations:
+        proxy.istio.io/config: '{"terminationDrainDuration":"30s"}'
     spec:
       containers:
         - name: creator-service

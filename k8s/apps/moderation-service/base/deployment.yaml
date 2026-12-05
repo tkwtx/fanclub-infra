@@ -10,6 +10,8 @@ spec:
     metadata:
       labels:
         app: moderation
+      annotations:
+        proxy.istio.io/config: '{"terminationDrainDuration":"30s"}'
     spec:
       containers:
         - name: moderation-service

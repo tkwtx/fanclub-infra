@@ -17,6 +17,13 @@ spec:
           ports:
             - containerPort: 3310
               name: clamd
+          env:
+            - name: CLAMD_CONF_StreamMaxLength
+              value: 110M
+            - name: CLAMD_CONF_MaxFileSize
+              value: 110M
+            - name: CLAMD_CONF_MaxScanSize
+              value: 400M
           startupProbe:
             tcpSocket: { port: clamd }
             periodSeconds: 10

@@ -5,3 +5,4 @@ metadata:
 data:
   COOKIE_SECURE: "true"
   TRUST_PROXY: "true"
+  TRUSTED_PROXY_CIDRS: "35.191.0.0/16,130.211.0.0/22"
