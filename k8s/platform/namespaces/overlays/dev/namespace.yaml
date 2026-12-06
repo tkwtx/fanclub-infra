@@ -2,8 +2,13 @@ apiVersion: v1
 kind: Namespace
 metadata:
   name: external-secrets
+  labels:
+    # Istio のサイドカーが入らない namespace なので enforce まで上げられる
+    pod-security.kubernetes.io/enforce: baseline
 ---
 apiVersion: v1
 kind: Namespace
 metadata:
   name: argocd
+  labels:
+    pod-security.kubernetes.io/enforce: baseline
