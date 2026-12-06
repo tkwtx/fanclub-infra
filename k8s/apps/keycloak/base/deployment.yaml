@@ -11,6 +11,7 @@ spec:
       labels:
         app: keycloak
     spec:
+      serviceAccountName: keycloak-sa
       containers:
         - name: keycloak
           image: keycloak-image

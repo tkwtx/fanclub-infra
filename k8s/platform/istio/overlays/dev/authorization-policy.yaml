@@ -1,0 +1,19 @@
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: default-deny
+  namespace: fanclub
+spec: {}
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: gateway-allow-ingress
+  namespace: fanclub
+spec:
+  selector:
+    matchLabels:
+      gateway.networking.k8s.io/gateway-name: fanclub-gateway
+  action: ALLOW
+  rules:
+    - {}

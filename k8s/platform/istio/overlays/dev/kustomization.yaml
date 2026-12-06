@@ -1,4 +1,5 @@
 resources:
+  - authorization-policy.yaml
   - peer-authentication.yaml
 
 helmCharts:

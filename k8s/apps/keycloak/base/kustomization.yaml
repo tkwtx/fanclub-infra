@@ -2,6 +2,7 @@ resources:
   - deployment.yaml
   - httproute.yaml
   - service.yaml
+  - service-account.yaml
 
 # ログイン画面のtheme
 configMapGenerator:

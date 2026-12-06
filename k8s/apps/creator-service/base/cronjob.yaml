@@ -11,6 +11,7 @@ spec:
       template:
         spec:
           restartPolicy: OnFailure
+          serviceAccountName: creator-sa
           containers:
             - name: media-rescanner
               image: media-rescanner-image

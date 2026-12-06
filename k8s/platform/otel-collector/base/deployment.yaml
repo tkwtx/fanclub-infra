@@ -11,6 +11,7 @@ spec:
       labels:
         app: otel-collector
     spec:
+      serviceAccountName: otel-collector-sa
       containers:
         - name: otel-collector
           args: ["--config=/etc/otelcol/otel-config.yaml"]

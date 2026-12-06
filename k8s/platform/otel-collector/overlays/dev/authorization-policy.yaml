@@ -1,0 +1,20 @@
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: otel-collector-mtls
+spec:
+  selector:
+    matchLabels:
+      app: otel-collector
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals:
+              - cluster.local/ns/fanclub/sa/auth-sa
+              - cluster.local/ns/fanclub/sa/creator-sa
+              - cluster.local/ns/fanclub/sa/membership-sa
+              - cluster.local/ns/fanclub/sa/moderation-sa
+      to:
+        - operation:
+            ports: ["4317"]

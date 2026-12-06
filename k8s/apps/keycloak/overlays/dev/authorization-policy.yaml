@@ -1,0 +1,21 @@
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: keycloak-mtls
+spec:
+  selector:
+    matchLabels:
+      app: keycloak
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals:
+              - cluster.local/ns/fanclub/sa/auth-sa
+              - cluster.local/ns/fanclub/sa/creator-sa
+              - cluster.local/ns/fanclub/sa/membership-sa
+              - cluster.local/ns/fanclub/sa/moderation-sa
+              - cluster.local/ns/fanclub/sa/fanclub-gateway-istio
+      to:
+        - operation:
+            ports: ["8080"]

@@ -1,0 +1,17 @@
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: clamav-mtls
+spec:
+  selector:
+    matchLabels:
+      app: clamav
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals:
+              - cluster.local/ns/fanclub/sa/creator-sa
+      to:
+        - operation:
+            ports: ["3310"]
