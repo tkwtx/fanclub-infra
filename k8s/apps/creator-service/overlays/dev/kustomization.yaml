@@ -10,7 +10,7 @@ resources:
 images:
   - name: migrator-image
     newName: asia-northeast1-docker.pkg.dev/fanclub-tkwtx-dev/fanclub-dev/creator-migrate
-    digest: sha256:828cea614f695f53e8afdee338f76384a8d44b28b3b8a859d0a47767fa7aeb8d
+    digest: sha256:86ffe9efaac11867486bb8777d537a2aa7e7381c8dbdf56703908d66b0392e76
   - name: creator-service-image
     newName: asia-northeast1-docker.pkg.dev/fanclub-tkwtx-dev/fanclub-dev/creator-service
     digest: sha256:fa4de852d1910e74f38439ec81665df4fc63025aa48162692f8691c7c3383b66
