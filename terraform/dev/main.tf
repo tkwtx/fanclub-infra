@@ -1,3 +1,7 @@
+#######################################################
+### Artifact Registry
+#######################################################
+
 module "artifact_registry" {
   source  = "../modules/gcp/artifact-registry"
   env     = local.env
@@ -5,11 +9,9 @@ module "artifact_registry" {
 }
 
 
-module "service_account" {
-  source  = "../modules/gcp/service-account"
-  env     = local.env
-  project = local.project
-}
+#######################################################
+### GCS
+#######################################################
 
 module "cloud_storage" {
   source         = "../modules/gcp/cloud-storage"
@@ -17,6 +19,11 @@ module "cloud_storage" {
   project        = local.project
   project_number = local.project_number
 }
+
+
+#######################################################
+### Secret Manager
+#######################################################
 
 module "secret_manager" {
   source  = "../modules/gcp/secret-manager"
@@ -49,16 +56,34 @@ module "secret_manager" {
   ]
 }
 
+
 #######################################################
 ### Network
 #######################################################
 
-module "nat" {
-  source  = "../modules/gcp/cloud-nat"
+module "network" {
+  source  = "../modules/gcp/network"
   env     = local.env
   project = local.project
-  # network_name = module.vpc.network_name
-  network_name = "fanclub-dev"
+
+  gke_service_account     = module.gke.service_account_email
+  bastion_service_account = module.bastion.service_account_email
+}
+
+module "nat" {
+  source       = "../modules/gcp/cloud-nat"
+  env          = local.env
+  project      = local.project
+  network_name = module.network.network_name
+}
+
+module "bastion" {
+  source  = "../modules/gcp/bastion"
+  env     = local.env
+  project = local.project
+
+  network_id    = module.network.network_id
+  subnetwork_id = module.network.subnetwork_id
 }
 
 
@@ -66,12 +91,80 @@ module "nat" {
 ### K8s
 #######################################################
 
+module "gke" {
+  source  = "../modules/gcp/gke"
+  env     = local.env
+  project = local.project
+
+  network_id    = module.network.network_id
+  subnetwork_id = module.network.subnetwork_id
+}
+
 module "workload_identity" {
   source         = "../modules/gcp/workload-identity"
   env            = local.env
   project        = local.project
   project_number = local.project_number
   secret_ids     = module.secret_manager.secret_ids
+}
+
+
+#######################################################
+### Certificate
+#######################################################
+
+module "certificate_manager" {
+  source  = "../modules/gcp/certificate-manager"
+  env     = local.env
+  project = local.project
+}
+
+
+#######################################################
+### Cloud Armor
+#######################################################
+
+module "cloud_armor" {
+  source  = "../modules/gcp/cloud-armor"
+  project = local.project
+}
+
+
+#######################################################
+### Load Balancer
+#######################################################
+
+module "lb" {
+  source  = "../modules/gcp/lb"
+  env     = local.env
+  project = local.project
+
+  lb_address      = module.network.lb_address
+  certificate_map = module.certificate_manager.map_uri
+  security_policy = module.cloud_armor.security_policy_myip_self_link
+  gateway_neg     = module.cloud_armor.neg_gateway_self_link
+}
+
+
+#######################################################
+### Database
+#######################################################
+
+module "cloud_sql" {
+  source  = "../modules/gcp/cloud-sql"
+  env     = local.env
+  project = local.project
+
+  network_id = module.network.network_id
+
+  instances = {
+    creator    = { backup_start_time = "12:00", allocated_ip_range = module.network.psa_range_name }
+    membership = { backup_start_time = "09:00", allocated_ip_range = module.network.psa_range_name }
+    moderation = { backup_start_time = "21:00", allocated_ip_range = module.network.psa_range_name }
+    keycloak   = { backup_start_time = "08:00" }
+  }
+
+  depends_on = [module.network]
 }
 
 
@@ -84,12 +177,7 @@ module "sql_scheduler" {
   env     = local.env
   project = local.project
 
-  instances = [
-    "creator-${local.env}",
-    "membership-${local.env}",
-    "moderation-${local.env}",
-    "keycloak-${local.env}",
-  ]
+  instances = module.cloud_sql.instance_names
 }
 
 module "gke_scheduler" {
@@ -97,6 +185,6 @@ module "gke_scheduler" {
   env     = local.env
   project = local.project
 
-  cluster   = "fanclub-${local.env}"
-  node_pool = "fanclub-node"
+  cluster   = module.gke.cluster_name
+  node_pool = module.gke.node_pool_name
 }
