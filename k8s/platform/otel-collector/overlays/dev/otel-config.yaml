@@ -3,9 +3,52 @@ receivers:
     protocols:
       grpc:
         endpoint: 0.0.0.0:4317
+  filelog:
+    include:
+      - /var/log/pods/fanclub_*/*/*.log
+    exclude:
+      - /var/log/pods/*/istio-proxy/*.log
+      - /var/log/pods/*/istio-init/*.log
+    start_at: end
+    include_file_path: true
+    storage: file_storage
+    operators:
+      - type: container
+      - type: json_parser
+        if: 'body matches "^\\{"'
+      - type: trace_parser
+        trace_id:
+          parse_from: attributes.trace_id
+        span_id:
+          parse_from: attributes.span_id
+      - type: severity_parser
+        parse_from: attributes.level
 
 processors:
-  batch: {}
+  batch:
+    send_batch_size: 1024
+    timeout: 5s
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 400
+    spike_limit_mib: 100
+  k8sattributes:
+    auth_type: "serviceAccount"
+    passthrough: false
+    extract:
+      metadata:
+        - k8s.pod.name
+        - k8s.pod.uid
+        - k8s.deployment.name
+        - k8s.namespace.name
+        - k8s.node.name
+        - k8s.container.name
+    filter:
+      node_from_env_var: K8S_NODE_NAME
+    pod_association:
+      - sources:
+          - from: resource_attribute
+            name: k8s.pod.uid
 
 exporters:
   otlp/newrelic:
@@ -16,11 +59,17 @@ exporters:
 extensions:
   health_check:
     endpoint: 0.0.0.0:13133
+  file_storage:
+    directory: /var/lib/otelcol/file_storage
 
 service:
-  extensions: [health_check]
+  extensions: [health_check, file_storage]
   pipelines:
     traces:
       receivers: [otlp]
-      processors: [batch]
+      processors: [memory_limiter, batch]
+      exporters: [otlp/newrelic]
+    logs:
+      receivers: [filelog]
+      processors: [memory_limiter, k8sattributes, batch]
       exporters: [otlp/newrelic]

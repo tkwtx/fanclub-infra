@@ -1,7 +1,9 @@
 apiVersion: apps/v1
-kind: Deployment
+kind: DaemonSet
 metadata:
-  name: otel-collector-deployment
+  name: otel-collector-daemonset
+  labels:
+    app: otel-collector
 spec:
   selector:
     matchLabels:
@@ -28,6 +30,9 @@ spec:
             - name: otel-config
               mountPath: /etc/otelcol
               readOnly: true
+            - name: varlogpods
+              mountPath: /var/log/pods
+              readOnly: true
           ports:
             - containerPort: 4317
               name: grpc
@@ -53,3 +58,6 @@ spec:
         - name: otel-config
           configMap:
             name: otel-collector-config
+        - name: varlogpods
+          hostPath:
+            path: /var/log/pods

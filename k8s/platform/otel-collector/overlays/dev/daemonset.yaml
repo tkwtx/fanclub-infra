@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: otel-collector-daemonset
+  labels:
+    app: otel-collector
+spec:
+  template:
+    spec:
+      containers:
+        - name: otel-collector
+          securityContext:
+            runAsGroup: 0
+          env:
+            - name: K8S_NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          volumeMounts:
+            - name: file-storage
+              mountPath: /var/lib/otelcol/file_storage
+          envFrom:
+            - secretRef:
+                name: otel-collector-secret
+          resources:
+            limits:
+              memory: 512Mi
+            requests:
+              cpu: 100m
+              memory: 256Mi
+      volumes:
+        - name: file-storage
+          emptyDir: {}

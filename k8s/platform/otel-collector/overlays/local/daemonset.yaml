@@ -1,7 +1,9 @@
 apiVersion: apps/v1
-kind: Deployment
+kind: DaemonSet
 metadata:
-  name: otel-collector-deployment
+  name: otel-collector-daemonset
+  labels:
+    app: otel-collector
 spec:
   template:
     spec:
