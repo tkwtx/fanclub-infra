@@ -12,4 +12,5 @@ resources:
   - membership-service.yaml
   - moderation-service.yaml
   - namespaces.yaml
+  - newrelic.yaml
   - otel-collector.yaml

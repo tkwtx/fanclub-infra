@@ -1,0 +1,20 @@
+global:
+  cluster: fanclub-dev
+  customSecretName: newrelic-secret
+  customSecretLicenseKey: NEW_RELIC_LICENSE_KEY
+  lowDataMode: true
+
+newrelic-infrastructure:
+  privileged: false
+  controlPlane:
+    enabled: false
+
+kube-state-metrics:
+  enabled: true
+
+# otel 使ってるので不要
+nri-metadata-injection:
+  enabled: false
+
+nri-kube-events:
+  enabled: true
