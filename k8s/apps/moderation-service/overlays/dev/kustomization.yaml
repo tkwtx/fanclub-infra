@@ -13,7 +13,7 @@ images:
     digest: sha256:5dc3ef904ea92c4b10140c709c4ba894210e55bef8b7b8821b1987847b31076b
   - name: moderation-service-image
     newName: asia-northeast1-docker.pkg.dev/fanclub-tkwtx-dev/fanclub-dev/moderation-service
-    digest: sha256:3014aeba694d46a4018b133f1ddc187e56964e33dd654277593dd537a5dc746c
+    digest: sha256:a8a5f51a6dd973cff52188970feb730b0b7177633aec0386f10c78e9c068806a
   - name: moderation-reconciler-image
     newName: asia-northeast1-docker.pkg.dev/fanclub-tkwtx-dev/fanclub-dev/moderation-reconciler
     digest: sha256:b560643b66668eed7406370a80fb57fe9f03af6f5c626690cf9f50d6d8b4b8fb

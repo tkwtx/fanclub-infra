@@ -13,7 +13,7 @@ images:
     digest: sha256:bb6e87cba93f0d8f1c833f9f84010ef49ba73ccf24bde3003b6873409168ff06
   - name: membership-service-image
     newName: asia-northeast1-docker.pkg.dev/fanclub-tkwtx-dev/fanclub-dev/membership-service
-    digest: sha256:abfc3878cd71d6a94d644d9d7767170a5866edd88db036a8c4ec553bf4f873f9
+    digest: sha256:e0c2658ec17142161f6c38b9983110bfe50d2590a1722306eabc08dbe7822150
 
 patches:
   - path: httproute.yaml

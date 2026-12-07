@@ -13,7 +13,7 @@ images:
     digest: sha256:86ffe9efaac11867486bb8777d537a2aa7e7381c8dbdf56703908d66b0392e76
   - name: creator-service-image
     newName: asia-northeast1-docker.pkg.dev/fanclub-tkwtx-dev/fanclub-dev/creator-service
-    digest: sha256:fa4de852d1910e74f38439ec81665df4fc63025aa48162692f8691c7c3383b66
+    digest: sha256:c7f2df48ca89b3b082875b246df59bb079010d7550adda65586c963b3cf31e42
   - name: media-rescanner-image
     newName: asia-northeast1-docker.pkg.dev/fanclub-tkwtx-dev/fanclub-dev/media-rescanner
     digest: sha256:294b60ef57836fed5ccff9a096c2471ff95512e3fbfa1b6fcafea0978e059b87
