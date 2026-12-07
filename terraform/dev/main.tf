@@ -187,3 +187,13 @@ module "gke_scheduler" {
   cluster   = module.gke.cluster_name
   node_pool = module.gke.node_pool_name
 }
+
+#######################################################
+### new relic integration
+#######################################################
+
+module "newrelic_integration" {
+  source                   = "../modules/gcp/newrelic"
+  project                  = local.project
+  newrelic_service_account = var.newrelic_service_account
+}
