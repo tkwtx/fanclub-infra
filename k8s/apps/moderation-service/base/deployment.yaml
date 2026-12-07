@@ -3,6 +3,7 @@ kind: Deployment
 metadata:
   name: moderation-deployment
 spec:
+  revisionHistoryLimit: 3
   selector:
     matchLabels:
       app: moderation

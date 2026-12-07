@@ -3,6 +3,7 @@ kind: Deployment
 metadata:
   name: auth-deployment
 spec:
+  revisionHistoryLimit: 3
   selector:
     matchLabels:
       app: auth

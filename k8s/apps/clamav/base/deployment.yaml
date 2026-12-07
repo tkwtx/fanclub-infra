@@ -3,6 +3,7 @@ kind: Deployment
 metadata:
   name: clamav-deployment
 spec:
+  revisionHistoryLimit: 3
   selector:
     matchLabels:
       app: clamav

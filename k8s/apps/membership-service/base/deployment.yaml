@@ -3,6 +3,7 @@ kind: Deployment
 metadata:
   name: membership-deployment
 spec:
+  revisionHistoryLimit: 3
   selector:
     matchLabels:
       app: membership
