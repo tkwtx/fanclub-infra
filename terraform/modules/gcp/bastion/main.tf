@@ -76,3 +76,20 @@ resource "google_compute_instance" "main" {
     ]
   }
 }
+
+resource "google_compute_firewall" "iap_to_bastion" {
+  project   = var.project
+  name      = "allow-ssh-from-iap-to-bastion-${var.env}"
+  network   = var.network_id
+  direction = "INGRESS"
+  priority  = 1000
+
+  // MEMO: IAP の TCP 転送レンジ。踏み台に外部 IP を付けずに届かせるため
+  source_ranges           = ["35.235.240.0/20"]
+  target_service_accounts = [module.service_account.email]
+
+  allow {
+    protocol = "tcp"
+    ports    = ["22", "5432-5435"]
+  }
+}

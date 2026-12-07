@@ -138,3 +138,22 @@ resource "google_container_node_pool" "main" {
     ignore_changes = [node_count]
   }
 }
+
+// MEMO: Gateway の NEG へ届くヘルスチェックを通す。
+//       GKE が自動生成する gke-fanclub-dev-* とは別枠で、こちらだけ管理する
+resource "google_compute_firewall" "health_check_to_istio" {
+  project   = var.project
+  name      = "allow-health-check-to-istio-gke-${var.env}"
+  network   = var.network_id
+  direction = "INGRESS"
+  priority  = 1000
+
+  // MEMO: Google Front End のレンジ。ここからのヘルスチェックだけ通す
+  source_ranges           = ["130.211.0.0/22", "35.191.0.0/16"]
+  target_service_accounts = [module.service_account.email]
+
+  allow {
+    protocol = "tcp"
+    ports    = ["15021", "80"]
+  }
+}

@@ -65,9 +65,6 @@ module "network" {
   source  = "../modules/gcp/network"
   env     = local.env
   project = local.project
-
-  gke_service_account     = module.gke.service_account_email
-  bastion_service_account = module.bastion.service_account_email
 }
 
 module "nat" {
