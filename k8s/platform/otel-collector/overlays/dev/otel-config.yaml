@@ -73,9 +73,16 @@ processors:
         action: upsert
   transform:
     log_statements:
+      - context: log
+        statements:
+          - delete_key(log.attributes, "trace_id")
+          - delete_key(log.attributes, "span_id")
+          - delete_key(log.attributes, "severity")
+          - delete_key(log.attributes, "time")
       - context: resource
         statements:
-          - set(attributes["service.name"], attributes["k8s.container.name"]) where attributes["service.name"] == nil
+          - set(resource.attributes["service.name"], resource.attributes["k8s.container.name"]) where resource.attributes["service.name"] == nil
+          - delete_key(resource.attributes, "k8s.pod.uid")
 
 exporters:
   otlp/newrelic:
