@@ -15,6 +15,7 @@ spec:
               - cluster.local/ns/fanclub/sa/creator-sa
               - cluster.local/ns/fanclub/sa/membership-sa
               - cluster.local/ns/fanclub/sa/moderation-sa
+              - cluster.local/ns/fanclub/sa/moderation-reconciler-sa
       to:
         - operation:
             ports: ["4317"]

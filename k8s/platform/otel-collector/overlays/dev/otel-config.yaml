@@ -22,7 +22,12 @@ receivers:
         span_id:
           parse_from: attributes.span_id
       - type: severity_parser
-        parse_from: attributes.level
+        if: "attributes.severity != nil"
+        parse_from: attributes.severity
+      - type: move
+        if: "attributes.message != nil"
+        from: attributes.message
+        to: body
 
 processors:
   batch:
