@@ -11,9 +11,14 @@ receivers:
       - /var/log/pods/*/istio-init/*.log
     start_at: end
     include_file_path: true
+    include_file_name: false
     storage: file_storage
     operators:
       - type: container
+      - type: remove
+        field: attributes["log.file.path"]
+      - type: remove
+        field: attributes.logtag
       - type: json_parser
         if: 'body matches "^\\{"'
       - type: trace_parser
@@ -24,10 +29,17 @@ receivers:
       - type: severity_parser
         if: "attributes.severity != nil"
         parse_from: attributes.severity
+      - type: severity_parser
+        if: "attributes.level != nil"
+        parse_from: attributes.level
       - type: move
         if: "attributes.message != nil"
         from: attributes.message
         to: body
+      - type: move
+        if: "attributes.service != nil"
+        from: attributes.service
+        to: resource["service.name"]
 
 processors:
   batch:
@@ -54,6 +66,16 @@ processors:
       - sources:
           - from: resource_attribute
             name: k8s.pod.uid
+  resource:
+    attributes:
+      - key: deployment.environment.name
+        value: dev
+        action: upsert
+  transform:
+    log_statements:
+      - context: resource
+        statements:
+          - set(attributes["service.name"], attributes["k8s.container.name"]) where attributes["service.name"] == nil
 
 exporters:
   otlp/newrelic:
@@ -72,9 +94,9 @@ service:
   pipelines:
     traces:
       receivers: [otlp]
-      processors: [memory_limiter, batch]
+      processors: [memory_limiter, resource, batch]
       exporters: [otlp/newrelic]
     logs:
       receivers: [filelog]
-      processors: [memory_limiter, k8sattributes, batch]
+      processors: [memory_limiter, k8sattributes, resource, transform, batch]
       exporters: [otlp/newrelic]
