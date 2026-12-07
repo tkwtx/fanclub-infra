@@ -8,4 +8,3 @@ data:
   MALWARE_SCANNER: clamav
   CLAMD_ADDR: clamav:3310
   TRUST_PROXY: "true"
-  TRUSTED_PROXY_CIDRS: "35.191.0.0/16,130.211.0.0/22"

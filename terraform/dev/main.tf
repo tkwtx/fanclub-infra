@@ -53,6 +53,8 @@ module "secret_manager" {
 
     "argocd-github-oidc-client-id",
     "argocd-github-oidc-client-secret",
+
+    "trusted-proxy-cidrs",
   ]
 }
 

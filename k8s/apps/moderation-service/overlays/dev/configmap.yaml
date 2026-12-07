@@ -6,4 +6,3 @@ data:
   AUTH_SERVICE_ADDR: dns:///auth-service:9090
   CREATOR_SERVICE_ADDR: dns:///creator-service:9090
   TRUST_PROXY: "true"
-  TRUSTED_PROXY_CIDRS: "35.191.0.0/16,130.211.0.0/22"
