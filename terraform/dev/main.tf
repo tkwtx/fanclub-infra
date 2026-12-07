@@ -197,3 +197,15 @@ module "newrelic_integration" {
   project                  = local.project
   newrelic_service_account = var.newrelic_service_account
 }
+
+
+#######################################################
+### GitHub Actions
+#######################################################
+
+module "github_actions" {
+  source    = "../modules/gcp/github-actions"
+  project   = local.project
+  env       = local.env
+  condition = "assertion.repository == 'tkwtx/fanclub' && assertion.ref == 'refs/heads/develop'"
+}
