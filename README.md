@@ -3,37 +3,108 @@
 [k8s-practice](../k8s-practice) のアプリを Kubernetes で動かすためのマニフェスト。
 
 - **local** — minikube。アプリの依存（PostgreSQL、GCS、SMTP）もクラスタ内に置く
-- **dev** — GKE（予定）。依存は GCP のマネージドサービスに置き換え、ArgoCD で同期する
+- **dev** — GKE。依存は GCP のマネージドサービスに置き換え、ArgoCD で同期する
+
+## 構成図
+
+![構成図](docs/fanclub-infra.png)
+
+## 通信の仕組み
+
+```mermaid
+flowchart LR
+  B["ブラウザ"]
+
+  subgraph GCP["GCP"]
+    LB["外部 Application Load Balancer<br/>+ IAP<br/>(ローカルは edge)"]
+    subgraph GKE["GKE"]
+      FE["frontend"]
+      KC["Keycloak"]
+      A["auth-service"]
+      C["creator-service"]
+      M["membership-service"]
+      MOD["moderation-service"]
+      J1["moderation-reconciler<br/>CronJob"]
+      J2["media-rescanner<br/>CronJob"]
+      AV["ClamAV"]
+      COL["OTel Collector"]
+    end
+    KCDB[("keycloak DB")]
+    CDB[("creator DB")]
+    MDB[("membership DB")]
+    MODDB[("moderation DB")]
+    GCS[("GCS<br/>写真・動画")]
+    TRACE["new relic"]
+  end
+
+  B -->|"HTTPS (同一オリジン)"| LB
+  LB -->|"/ (画面)"| FE
+  LB -->|"/auth/* (ログイン・登録・OTP の画面)"| KC
+  LB -->|"/api/auth/*"| A
+  LB -->|"/api/creators, plans, posts, media"| C
+  LB -->|"/api/memberships/*"| M
+  LB -->|"/api/moderation/*"| MOD
+
+  C ==>|"gRPC: 加入中のプラン"| M
+  M ==>|"gRPC: プラン・本人確認"| C
+  MOD ==>|"gRPC: 利用停止"| A
+  MOD ==>|"gRPC: 利用停止"| C
+  J1 ==>|"gRPC: 利用停止のやり直し"| A
+  J1 ==>|"gRPC"| C
+
+  A -->|"トークン交換・リフレッシュ・Admin API"| KC
+  C & M & MOD -.->|"JWKS (公開鍵) の取得"| KC
+  KC --- KCDB
+
+  C --- CDB
+  M --- MDB
+  MOD --- MODDB
+  J1 --- MODDB
+  J2 --- CDB
+  C --- GCS
+  J2 --- GCS
+  C -->|"アップロード時の検査"| AV
+  J2 -->|"再検査"| AV
+
+  A & C & M & MOD -.->|"OTLP"| COL
+  COL -.-> TRACE
+```
 
 ## ディレクトリ
 
 ```
+docs/
+  fanclub-infra.drawio       構成図の元データ（draw.io）
+  fanclub-infra.png          README に載せている書き出し
 k8s/
   apps/                      アプリとその付属リソース
-    <service>/base/          環境に依存しないもの（Deployment、HTTPRoute、Job）
-    <service>/overlays/local/ 環境差分（接続先、Secret、resources）
+    <service>/base/          環境に依存しないもの（Deployment、Service、HTTPRoute、CronJob、Job）
+    <service>/overlays/local/ minikube 向けの差分（接続先、Secret、resources）
+    <service>/overlays/dev/   GKE 向けの差分（ExternalSecret、HPA、AuthorizationPolicy）
+    clamav/                  マルウェア検査（dev のみ）
+    frontend/                local のみ。dev は GCS から配信
     gateway/                 Gateway（listener。環境ごとに別物なので base なし）
     internal-secret/         全サービスが共有する値
   platform/                  クラスタ共通の基盤
     namespaces/              namespace
-    gateway-api/             Gateway API の CRD（local のみ。GKE はクラスタ側が管理）
+    gateway-api/             Gateway API の CRD
     istio/                   helm の values（base + istiod）
+    otel-collector/          トレースの中継。exporter を環境ごとに差し替える
+    argocd/                  dev のみ。ArgoCD 本体と Application 一覧
+    external-secrets/        dev のみ。Secret Manager から Secret を作る
+    newrelic/                dev のみ。New Relic の bundle
     postgres/                local 専用。dev では Cloud SQL
     fake-gcs/                local 専用。dev では GCS
-    otel-collector/          トレースの中継。exporter を環境ごとに差し替える
     jaeger/                  local 専用。dev では New Relic
+    mailpit/                 local 専用。メールの受け口
   Makefile                   local への適用手順
-terraform/                   GCP リソース（予定）
+terraform/                   GCP リソース
+  dev/                       dev 環境（モジュールの組み合わせ）
+  modules/gcp/               VPC、GKE、Cloud SQL、LB などのモジュール
+scripts/
+  dev-env.sh                 dev（GKE ノード + Cloud SQL）の停止・起動
+  port-forward.sh            踏み台経由で Cloud SQL に接続する IAP トンネル
 ```
-
-### 方針
-
-- **base は環境に依存しないものだけ**。接続先・認証情報・リソース量は overlay に置く
-- **Secret は名前とキーを環境間で揃える**。local は平文のダミーを git に置き、dev は同じ名前の Secret を External Secrets Operator が Secret Manager から作る。これにより base の `secretKeyRef` を環境ごとに書き換えずに済む
-- **ConfigMap と Secret の境界は「dev で Secret Manager から来る値か」**で決める。URL やフラグは ConfigMap
-- **ルーティングは Gateway API（`Gateway` / `HTTPRoute`）で書く**。istio は mesh ではなくその実装（コントローラ）として使っている。sidecar の注入はまだ有効にしていない
-- **トレースの送り先はアプリではなく otel-collector で切り替える**。アプリの `OTEL_EXPORTER_OTLP_ENDPOINT` は両環境で collector を指したままにし、collector の `exporters` を local は jaeger、dev は New Relic に向ける
-- **運用ツールの UI は Gateway に載せない**。port-forward で見る。`observability` namespace から `fanclub` の Gateway を参照すると `ReferenceGrant` が必要になり、local と dev で経路が増えるため
 
 ## local の手順
 
@@ -96,13 +167,13 @@ make port-forward            # localhost:8000  → gateway
 make port-forward-jaeger     # localhost:16686 → jaeger の UI
 ```
 
-| URL | |
-|---|---|
-| http://localhost:8000/ | フロントエンド |
-| http://localhost:8000/auth/ | Keycloak のログイン画面 |
-| http://localhost:8000/auth/admin/ | Keycloak の管理画面 |
-| http://localhost:8000/api/auth/login | ログイン開始 |
-| http://localhost:16686/ | jaeger（トレース） |
+| URL                                  |                         |
+| ------------------------------------ | ----------------------- |
+| http://localhost:8000/               | フロントエンド          |
+| http://localhost:8000/auth/          | Keycloak のログイン画面 |
+| http://localhost:8000/auth/admin/    | Keycloak の管理画面     |
+| http://localhost:8000/api/auth/login | ログイン開始            |
+| http://localhost:16686/              | jaeger（トレース）      |
 
 **8000 番は変更しない。** `KC_HOSTNAME` と realm.json の `redirectUris` がこの URL を前提にしている。`minikube tunnel` を使うとオリジンが変わってログインが通らなくなるので、port-forward を使う。
 
@@ -119,24 +190,3 @@ k9s -n fanclub                    # ログは :pod → l、削除は ctrl-d
 ```
 
 k9s で ConfigMap / Secret を選んで `u` を押すと、それを参照しているリソースが一覧できる。逆方向（Pod がどれを参照しているか）は `d` か `y`。使えるキーはビューごとに違うので `?` で確認する。
-
-### よくある詰まり
-
-| 症状 | 原因 |
-|---|---|
-| Gateway の `PROGRAMMED` が `False`（`AddressNotAssigned`） | minikube に LoadBalancer がないため。listener が `Programmed=True` なら実害なし |
-| HTTPRoute の `ResolvedRefs` が `False` | `backendRefs` の Service 名が存在しない |
-| Job の apply が `field is immutable` で失敗 | Job は変更できない。`make migrate` が削除してから apply する |
-| realm.json を直したのに反映されない | realm が DB にある間は再 import されない。realm を削除するか PVC を作り直す |
-| ConfigMap を直したのに反映されない | 素の ConfigMap は名前に hash が付かないので Pod が作り直されない。`envFrom` は起動時に 1 回しか解決しないため、k9s の `:deploy` → `r` で再起動する |
-| jaeger にトレースが出ない | ①`OTEL_EXPORTER_OTLP_ENDPOINT` を入れた後に Pod を再起動したか ②バッファが 2 段（アプリ側 5 秒 + collector の `batch`）あるので最大 10 秒待つ ③collector のログに export エラーが出ていないか |
-| CronJob のトレースだけ出ない | `envFrom` に `internal-config` がない。足しても短命プロセスは終了時のフラッシュがないとスパンが消えるため、アプリ側の実装にも依存する |
-| `minikube delete` 後に Headlamp が古い状態を表示する | Headlamp を Cmd+Q で終了して再起動する |
-
-## メモ
-
-- `OTEL_EXPORTER_OTLP_ENDPOINT` は `internal-config` に入れている。`observability` namespace にいる collector を指すので FQDN が必要（短い名前は同じ namespace しか解決しない）。未設定ならトレースを送らない実装なので、この値を消せばトレースだけ止められる
-- ログは collector を通らない。アプリは JSON で標準出力に出すだけで、local は k9s の `:pod` → `l` で見る。dev では GKE のログエージェントが拾う。トレースとの対応付けはログに出る `trace_id` で行う
-- dev のログは New Relic に送る。そのときだけ otel-collector の DaemonSet（`filelog` receiver）が必要になる。`filelog` はノードのファイルを読むため DaemonSet でしか動かせない。合わせて GKE 側のログ収集を切らないと二重課金になる
-- `platform/mailpit` は未実装。中身を書いたら Makefile の `apply-platform` に追加する
-- dev では frontend を GCS で配信し、`/` は外部 HTTPS LB の URL map がバケットへ、`/api/*` と `/auth/*` を NEG 経由で istio の gateway へ振る。そのため frontend の Deployment と HTTPRoute は local のみ

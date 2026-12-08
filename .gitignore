@@ -1,3 +1,4 @@
 charts/
 .terraform/
 terraform.tfvars
+.$*.bkp
