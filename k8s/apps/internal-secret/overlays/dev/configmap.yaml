@@ -10,3 +10,4 @@ data:
   APP_PUBLIC_ORIGIN: https://app-dev.fanclub.tkwtx.com
   OTEL_TRACES_SAMPLER: parentbased_traceidratio
   OTEL_TRACES_SAMPLER_ARG: "0.5"
+  OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE: delta

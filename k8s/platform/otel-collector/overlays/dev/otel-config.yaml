@@ -103,6 +103,10 @@ service:
       receivers: [otlp]
       processors: [memory_limiter, resource, batch]
       exporters: [otlp/newrelic]
+    metrics:
+      receivers: [otlp]
+      processors: [memory_limiter, resource, batch]
+      exporters: [otlp/newrelic]
     logs:
       receivers: [filelog]
       processors: [memory_limiter, k8sattributes, resource, transform, batch]
