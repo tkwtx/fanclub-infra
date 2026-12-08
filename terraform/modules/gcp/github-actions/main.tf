@@ -36,3 +36,13 @@ resource "google_artifact_registry_repository_iam_member" "github_ci" {
   role       = "roles/artifactregistry.writer"
   member     = "serviceAccount:${module.github_ci.email}"
 }
+
+resource "google_storage_bucket_iam_member" "github_ci_frontend" {
+  for_each = toset([
+    "roles/storage.objectUser",
+    "roles/storage.legacyBucketReader",
+  ])
+  bucket = "fanclub-frontend-${var.env}"
+  role   = each.key
+  member = "serviceAccount:${module.github_ci.email}"
+}
