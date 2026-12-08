@@ -10,10 +10,10 @@ resources:
 images:
   - name: migrator-image
     newName: asia-northeast1-docker.pkg.dev/fanclub-tkwtx-dev/fanclub-dev/membership-migrate
-    digest: sha256:bb6e87cba93f0d8f1c833f9f84010ef49ba73ccf24bde3003b6873409168ff06
+    digest: sha256:12be55d08138e04d85c62bca0a520a88392cace6af2da4983a80077b99865b74
   - name: membership-service-image
     newName: asia-northeast1-docker.pkg.dev/fanclub-tkwtx-dev/fanclub-dev/membership-service
-    digest: sha256:e0c2658ec17142161f6c38b9983110bfe50d2590a1722306eabc08dbe7822150
+    digest: sha256:da9f71d87e5b707a2fe620e1b57f60ba47a47f0dd20d9a1337a0e196f64b29c8
 
 patches:
   - path: httproute.yaml

@@ -10,13 +10,13 @@ resources:
 images:
   - name: migrator-image
     newName: asia-northeast1-docker.pkg.dev/fanclub-tkwtx-dev/fanclub-dev/creator-migrate
-    digest: sha256:86ffe9efaac11867486bb8777d537a2aa7e7381c8dbdf56703908d66b0392e76
+    digest: sha256:e61898daf948df1288a68f281a7c05feaa24db20b2e94ea1463afad796db30af
   - name: creator-service-image
     newName: asia-northeast1-docker.pkg.dev/fanclub-tkwtx-dev/fanclub-dev/creator-service
-    digest: sha256:c7f2df48ca89b3b082875b246df59bb079010d7550adda65586c963b3cf31e42
+    digest: sha256:dffb325c4dbd72a0de8c74e3b055a254a737ab16c913ab90c5123ba7f8c43bd3
   - name: media-rescanner-image
     newName: asia-northeast1-docker.pkg.dev/fanclub-tkwtx-dev/fanclub-dev/media-rescanner
-    digest: sha256:294b60ef57836fed5ccff9a096c2471ff95512e3fbfa1b6fcafea0978e059b87
+    digest: sha256:8016ff188934cf6d42a9dafb1908829f462b7cbae5bf16bed24a419463285d66
 
 patches:
   - path: httproute.yaml
