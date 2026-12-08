@@ -17,6 +17,8 @@ spec:
                   value: "15"
                 - name: RESCAN_LIMIT
                   value: "10"
+                - name: OTEL_TRACES_SAMPLER
+                  value: parentbased_always_on
               resources:
                 requests:
                   cpu: 50m

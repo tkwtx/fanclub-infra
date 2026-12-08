@@ -16,6 +16,8 @@ spec:
                   value: "5"
                 - name: RECONCILE_LIMIT
                   value: "100"
+                - name: OTEL_TRACES_SAMPLER
+                  value: parentbased_always_on
               resources:
                 requests:
                   cpu: 50m
