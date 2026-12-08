@@ -1,6 +1,6 @@
 # fanclub-infra
 
-[k8s-practice](../k8s-practice) のアプリを Kubernetes で動かすためのマニフェスト。
+[fanclub](https://github.com/tkwtx/fanclub) のアプリを Kubernetes で動かすためのマニフェスト。
 
 - **local** — minikube。アプリの依存（PostgreSQL、GCS、SMTP）もクラスタ内に置く
 - **dev** — GKE。依存は GCP のマネージドサービスに置き換え、ArgoCD で同期する
